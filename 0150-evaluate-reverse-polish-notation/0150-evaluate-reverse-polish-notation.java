@@ -1,29 +1,36 @@
-import java.util.*;
-
 class Solution {
     public int evalRPN(String[] tokens) {
-        Stack<Integer> st = new Stack<>();
+        int[] stack = new int[tokens.length];
+        int top = -1;
 
         for (String s : tokens) {
 
-            if (s.equals("+") || s.equals("-") ||
-                s.equals("*") || s.equals("/")) {
+            switch (s) {
+                case "+":
+                    stack[top - 1] += stack[top];
+                    top--;
+                    break;
 
-                int b = st.pop();
-                int a = st.pop();
+                case "-":
+                    stack[top - 1] -= stack[top];
+                    top--;
+                    break;
 
-                switch (s) {
-                    case "+": st.push(a + b); break;
-                    case "-": st.push(a - b); break;
-                    case "*": st.push(a * b); break;
-                    case "/": st.push(a / b); break;
-                }
+                case "*":
+                    stack[top - 1] *= stack[top];
+                    top--;
+                    break;
 
-            } else {
-                st.push(Integer.parseInt(s));
+                case "/":
+                    stack[top - 1] /= stack[top];
+                    top--;
+                    break;
+
+                default:
+                    stack[++top] = Integer.parseInt(s);
             }
         }
 
-        return st.pop();
+        return stack[0];
     }
 }
